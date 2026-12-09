@@ -1,4 +1,31 @@
 
+# NanoTox AI
+
+### An Explainable Machine Learning Framework for Nanoparticle Toxicity Prediction
+
+Predict nanoparticle toxicity and explore machine learning insights through an interactive web application.
+
+[![Launch Dashboard](https://img.shields.io/badge/Launch-NanoTox%20AI-0078D4?style=for-the-badge&logo=rocket&logoColor=white)](https://malavika-123.shinyapps.io/nanotox-ai-dashboard/)
+
+**No installation required. Access directly from your web browser.**
+
+## How to Use
+
+1. Click the Launch Dashboard button above.
+2. Enter the required nanoparticle properties.
+3. Generate the toxicity prediction.
+4. Explore model performance and SHAP explainability results.
+
+## Dashboard Features
+
+- Interactive nanoparticle toxicity prediction
+- Machine learning model comparison
+- Toxicity probability estimation
+- SHAP-based feature importance
+- Explainable AI visualizations
+
+
+
 # NanoTox AI – Explainable Machine Learning for Nanoparticle Toxicity Prediction
 
 ## Project Overview
@@ -284,9 +311,8 @@ This project is developed for academic and research purposes. Model predictions 
 
 GitHub: [Malavika-30](https://github.com/Malavika-30)
 
-Live Application: [NanoTox AI](https://malavika-123.shinyapps.io/nanotox-ai-dashboard/)
+
 
 ---
 
 Developed as an explainable machine learning research project for nanoparticle toxicity prediction.
-
