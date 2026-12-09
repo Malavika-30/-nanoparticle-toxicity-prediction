@@ -31,6 +31,7 @@ library(DT)
 library(scales)
 library(recipes)
 library(xgboost)
+library(readxl)
 
 # Load nanoparticle toxicity dataset
 # ---- Project paths ----
@@ -1145,139 +1146,171 @@ output$individual_shap_table <- renderDT({
       
       shap = tagList(
 
-        section_header(
-          "Explainable AI (SHAP)",
-          "Understand how nanoparticle properties influence the XGBoost model predictions."
+  section_header(
+    "Explainable AI (SHAP)",
+    "Understand how nanoparticle properties influence the XGBoost model predictions."
+  ),
+
+  # ROW 1: GLOBAL SHAP ANALYSIS
+
+  fluidRow(
+
+    column(
+      6,
+      div(
+        class = "panel-card",
+
+        h4("Global SHAP Feature Importance"),
+
+        p(
+          class = "small-note",
+          "Features ranked by mean absolute SHAP values."
         ),
 
-        # ======================================
-        # 1. GLOBAL FEATURE IMPORTANCE
-        # ======================================
-
-        div(
-          class = "panel-card",
-
-          h4("Global SHAP Feature Importance"),
-
-          p(
-            class = "small-note",
-            "Features are ranked according to their mean absolute SHAP values. Larger values indicate greater average influence on the model output."
-          ),
-
-          tags$img(
-            src = "shap_feature_importance.png",
-            alt = "SHAP global feature importance bar plot",
-            style = "width:100%; height:auto; display:block; border-radius:12px;"
-          )
-        ),
-
-        # ======================================
-        # 2. SHAP SUMMARY / BEESWARM
-        # ======================================
-
-        div(
-          class = "panel-card",
-
-          h4("SHAP Summary (Beeswarm) Plot"),
-
-          p(
-            class = "small-note",
-            "This visualization shows the distribution of SHAP values for individual observations. It helps identify the direction and magnitude of feature contributions."
-          ),
-
-          tags$img(
-            src = "shap_beeswarm.png",
-            alt = "SHAP summary beeswarm plot",
-            style = "width:100%; height:auto; display:block; border-radius:12px;"
-          )
-        ),
-
-        # ======================================
-        # 3. EXPOSURE DOSE DEPENDENCE
-        # ======================================
-
-        div(
-          class = "panel-card",
-
-          h4("SHAP Dependence: Exposure_Dose"),
-
-          p(
-            class = "small-note",
-            "Explore how Exposure_Dose values relate to their SHAP contributions across the observations."
-          ),
-
-          tags$img(
-            src = "shap_exposure_dose.png",
-            alt = "Exposure Dose SHAP dependence plot",
-            style = "width:100%; height:auto; display:block; border-radius:12px;"
-          )
-        ),
-
-        # ======================================
-        # 4. AL FORCE VECTOR DEPENDENCE
-        # ======================================
-
-        div(
-          class = "panel-card",
-
-          h4("SHAP Dependence: Al Force Vector Length"),
-
-          p(
-            class = "small-note",
-            "Examine how variations in the aluminium force-vector-length descriptor are associated with changes in the model output."
-          ),
-
-          tags$img(
-            src = "shap_al_force_length.png",
-            alt = "Al force vector length SHAP dependence plot",
-            style = "width:100%; height:auto; display:block; border-radius:12px;"
-          )
-        ),
-
-        # ======================================
-        # 5. PENG AVG SHELL DEPENDENCE
-        # ======================================
-
-        div(
-          class = "panel-card",
-
-          h4("SHAP Dependence: peng_avg_shell"),
-
-          p(
-            class = "small-note",
-            "Explore the relationship between peng_avg_shell values and their contributions to the XGBoost model output."
-          ),
-
-          tags$img(
-            src = "shap_peng_avg_shell.png",
-            alt = "peng_avg_shell SHAP dependence plot",
-            style = "width:100%; height:auto; display:block; border-radius:12px;"
-          )
-        ),
-
-        # ======================================
-        # 6. SHAP INTERACTION IMPORTANCE
-        # ======================================
-
-        div(
-          class = "panel-card",
-
-          h4("SHAP Interaction Importance Heatmap"),
-
-          p(
-            class = "small-note",
-            "Explore interactions between nanoparticle features captured by the trained XGBoost model. These interactions describe model behaviour and should not be interpreted as causal relationships."
-          ),
-
-          tags$img(
-            src = "shap_interaction_heatmap.png",
-            alt = "SHAP interaction importance heatmap",
-            style = "width:100%; height:auto; display:block; border-radius:12px;"
+        tags$img(
+          src = "shap_feature_importance.png",
+          alt = "Global SHAP feature importance",
+          style = paste0(
+            "width:100%; max-height:450px;",
+            "height:auto; object-fit:contain;",
+            "display:block; margin:0 auto;"
           )
         )
+      )
+    ),
 
-      ),
+    column(
+      6,
+      div(
+        class = "panel-card",
 
+        h4("SHAP Summary (Beeswarm) Plot"),
+
+        p(
+          class = "small-note",
+          "Distribution and direction of feature contributions."
+        ),
+
+        tags$img(
+          src = "shap_beeswarm.png",
+          alt = "SHAP beeswarm plot",
+          style = paste0(
+            "width:100%; max-height:450px;",
+            "height:auto; object-fit:contain;",
+            "display:block; margin:0 auto;"
+          )
+        )
+      )
+    )
+  ),
+
+  # ROW 2: DEPENDENCE ANALYSIS
+
+  fluidRow(
+
+    column(
+      6,
+      div(
+        class = "panel-card",
+
+        h4("SHAP Dependence: Exposure Dose"),
+
+        p(
+          class = "small-note",
+          "Relationship between exposure dose and SHAP contributions."
+        ),
+
+        tags$img(
+          src = "shap_exposure_dose.png",
+          alt = "Exposure dose dependence plot",
+          style = paste0(
+            "width:100%; max-height:400px;",
+            "height:auto; object-fit:contain;",
+            "display:block; margin:0 auto;"
+          )
+        )
+      )
+    ),
+
+    column(
+      6,
+      div(
+        class = "panel-card",
+
+        h4("SHAP Dependence: Al Force Vector Length"),
+
+        p(
+          class = "small-note",
+          "Influence of the aluminium force-vector-length descriptor."
+        ),
+
+        tags$img(
+          src = "shap_al_force_length.png",
+          alt = "Al force vector dependence plot",
+          style = paste0(
+            "width:100%; max-height:400px;",
+            "height:auto; object-fit:contain;",
+            "display:block; margin:0 auto;"
+          )
+        )
+      )
+    )
+  ),
+
+  # ROW 3: DEPENDENCE AND INTERACTION ANALYSIS
+
+  fluidRow(
+
+    column(
+      6,
+      div(
+        class = "panel-card",
+
+        h4("SHAP Dependence: peng_avg_shell"),
+
+        p(
+          class = "small-note",
+          "Relationship between peng_avg_shell and model contributions."
+        ),
+
+        tags$img(
+          src = "shap_peng_avg_shell.png",
+          alt = "peng_avg_shell dependence plot",
+          style = paste0(
+            "width:100%; max-height:400px;",
+            "height:auto; object-fit:contain;",
+            "display:block; margin:0 auto;"
+          )
+        )
+      )
+    ),
+
+    column(
+      6,
+      div(
+        class = "panel-card",
+
+        h4("SHAP Interaction Importance Heatmap"),
+
+        p(
+          class = "small-note",
+          "Feature interactions learned by the model, not causal relationships."
+        ),
+
+        tags$img(
+          src = "shap_interaction_heatmap.png",
+          alt = "SHAP interaction heatmap",
+          style = paste0(
+            "width:100%; max-height:400px;",
+            "height:auto; object-fit:contain;",
+            "display:block; margin:0 auto;"
+          )
+        )
+      )
+    )
+  )
+
+),
 
       models = tagList(
         section_header("Model comparison", "Held-out A3 test-set results for all eight configurations at a 0.50 classification threshold."),
