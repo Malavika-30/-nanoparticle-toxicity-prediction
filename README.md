@@ -36,11 +36,6 @@ The project investigates feature selection, class imbalance handling, machine le
 
 The framework also includes an interactive web-based dashboard developed using R Shiny, allowing users to explore nanoparticle toxicity predictions and model insights.
 
-## Live Dashboard
-
-Access the deployed application:
-
-[NanoTox AI Dashboard](https://malavika-123.shinyapps.io/nanotox-ai-dashboard/)
 
 ## Project Objectives
 
